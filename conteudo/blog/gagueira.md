@@ -2,8 +2,8 @@
 titulo: "Gagueira: o que é e quando tratar"
 data: 2026-05-23
 resumo: Sintomas, fatores de risco e por que começar o tratamento cedo faz diferença.
-capa: ""
-capa_descricao: ""
+capa: /imagens/blog/gagueira.jpg
+capa_descricao: "Balão de fala com a palavra bola começando com a sílaba ba repetida"
 publicado: true
 ---
 
