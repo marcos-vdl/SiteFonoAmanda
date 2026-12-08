@@ -76,7 +76,13 @@ function trecho(html, abre, fecha) {
 }
 // Nas páginas internas, os links "#secao" apontam para a página inicial
 const absolutizar = (h) => h.replace(/href="#/g, 'href="/#').replace(/src="imagens\//g, 'src="/imagens/');
-const TOPO = absolutizar(trecho(indexOriginal, '<header class="topo">', "</header>"));
+// Nas páginas do blog, uma engrenagem discreta ao lado do "Agendar" leva ao painel
+const ENGRENAGEM = `<a class="engrenagem" href="/admin/" rel="nofollow" aria-label="Painel do blog" title="Painel do blog">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6Z"/><circle cx="12" cy="12" r="3"/></svg>
+    </a>
+    `;
+const TOPO = absolutizar(trecho(indexOriginal, '<header class="topo">', "</header>"))
+  .replace('<a class="botao botao-p"', ENGRENAGEM + '<a class="botao botao-p"');
 const RODAPE = absolutizar(trecho(indexOriginal, '<footer class="rodape">', "</footer>"));
 const WHATS = trecho(indexOriginal, '<a class="whats-flutuante"', "</a>");
 

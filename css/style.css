@@ -398,3 +398,10 @@ p { margin: 0 0 1em; }
   .dados { grid-template-columns: 1fr; gap: 4px; }
   .dados dd { margin-bottom: 14px; }
 }
+
+/* Engrenagem do painel (só nas páginas do blog) */
+.engrenagem { display: grid; place-content: center; width: 34px; height: 34px; border-radius: 50%; color: var(--ameixa-suave); opacity: .55; transition: opacity .2s, background .2s; }
+.engrenagem:hover, .engrenagem:focus-visible { opacity: 1; background: var(--rosa-claro); }
+.engrenagem svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.topo-dentro .engrenagem { margin-right: -16px; }
+@media (max-width: 960px) { .topo-dentro .engrenagem { margin-left: auto; margin-right: -14px; } }
