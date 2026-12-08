@@ -111,10 +111,13 @@
     <address class="hero-endereco">
       Rua C-135, nº 60, Qd. 532, Lt. 05, Jardim América, Goiânia - GO, 74275-040
     </address>
-    <div class="rotas" aria-label="Traçar rota até o consultório">
-        <a class="rota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040" target="_blank" rel="noopener"><span class="rota-pre">Rota no </span>Google Maps</a>
-        <a class="rota" href="https://maps.apple.com/?daddr=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040&amp;dirflg=d" target="_blank" rel="noopener"><span class="rota-pre">Rota no </span>Apple Maps</a>
-        <a class="rota" href="https://waze.com/ul?q=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040&amp;navigate=yes" target="_blank" rel="noopener"><span class="rota-pre">Rota no </span>Waze</a>
+    <div class="rota-menu" data-rota>
+        <button type="button" class="rota" aria-expanded="false" aria-controls="rotas-topo">Traçar rota</button>
+        <ul class="rota-opcoes" id="rotas-topo" hidden>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><a href="https://maps.apple.com/?daddr=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040&amp;dirflg=d" target="_blank" rel="noopener">Apple Maps</a></li>
+          <li><a href="https://waze.com/ul?q=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></li>
+        </ul>
       </div>
   </div>
 
@@ -245,7 +248,7 @@
 <section class="bloco duvidas" id="duvidas" aria-labelledby="t-duvidas">
   <h2 id="t-duvidas">Dúvidas frequentes</h2>
   <div class="faq">
-    <details open>
+    <details name="faq" open>
       <summary>Quando procurar um fonoaudiólogo?</summary>
       <ul>
         <li>Atraso no desenvolvimento da fala.</li>
@@ -258,19 +261,19 @@
         <li>Ceceio (língua entre os dentes ou som "chiado" de lado).</li>
       </ul>
     </details>
-    <details>
+    <details name="faq">
       <summary>A partir de que idade a criança pode começar a terapia?</summary>
       <p>Em qualquer idade, inclusive bebês, sempre que houver indicação. Quanto antes, melhor.</p>
     </details>
-    <details>
+    <details name="faq">
       <summary>Como é a primeira consulta?</summary>
       <p>Faço uma conversa detalhada com os responsáveis (anamnese) para entender o histórico e as queixas, e observo a criança brincando.</p>
     </details>
-    <details>
+    <details name="faq">
       <summary>O atendimento é só presencial?</summary>
       <p>Sim. Os atendimentos são presenciais, no consultório do Jardim América.</p>
     </details>
-    <details>
+    <details name="faq">
       <summary>Aceita plano de saúde?</summary>
       <p>Não. Os atendimentos são apenas particulares.</p>
     </details>
@@ -307,10 +310,13 @@
     <dl class="dados">
       <dt>Endereço</dt>
       <dd>Rua C-135, nº 60, Qd. 532, Lt. 05<br>Jardim América, Goiânia - GO<br>CEP 74275-040
-      <div class="rotas" aria-label="Traçar rota até o consultório">
-        <a class="rota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040" target="_blank" rel="noopener"><span class="rota-pre">Rota no </span>Google Maps</a>
-        <a class="rota" href="https://maps.apple.com/?daddr=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040&amp;dirflg=d" target="_blank" rel="noopener"><span class="rota-pre">Rota no </span>Apple Maps</a>
-        <a class="rota" href="https://waze.com/ul?q=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040&amp;navigate=yes" target="_blank" rel="noopener"><span class="rota-pre">Rota no </span>Waze</a>
+      <div class="rota-menu" data-rota>
+        <button type="button" class="rota" aria-expanded="false" aria-controls="rotas-contato">Traçar rota</button>
+        <ul class="rota-opcoes" id="rotas-contato" hidden>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><a href="https://maps.apple.com/?daddr=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040&amp;dirflg=d" target="_blank" rel="noopener">Apple Maps</a></li>
+          <li><a href="https://waze.com/ul?q=Rua+C-135%2C+60%2C+Jardim+Am%C3%A9rica%2C+Goi%C3%A2nia+-+GO%2C+74275-040&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></li>
+        </ul>
       </div></dd>
       <dt>WhatsApp</dt>
       <dd><a href="https://wa.me/5562986213535" target="_blank" rel="noopener">(62) 98621-3535</a></dd>
@@ -368,6 +374,7 @@
   <img src="imagens/logo.png" alt="Amanda Gomes Fonoaudióloga" width="846" height="295" loading="lazy">
   <p><strong>Amanda Gomes</strong>, fonoaudióloga infantil, CRFa 5-12246</p>
   <p>Rua C-135, nº 60, Qd. 532, Lt. 05, Jardim América, Goiânia - GO, 74275-040</p>
+  <p class="copyright">© <span data-ano>2026</span> Amanda Gomes Fonoaudióloga. Todos os direitos reservados.</p>
   <p class="creditos">Site desenvolvido por <a href="https://portifoliodevmarcos.netlify.app/" target="_blank" rel="noopener">Marcos Dutra</a></p>
  </div>
 </footer>

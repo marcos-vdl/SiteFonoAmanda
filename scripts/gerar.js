@@ -83,7 +83,8 @@ const ENGRENAGEM = `<a class="engrenagem" href="/admin/" rel="nofollow" aria-lab
     `;
 const TOPO = absolutizar(trecho(indexOriginal, '<header class="topo">', "</header>"))
   .replace('<a class="botao botao-p"', ENGRENAGEM + '<a class="botao botao-p"');
-const RODAPE = absolutizar(trecho(indexOriginal, '<footer class="rodape">', "</footer>"));
+const RODAPE = absolutizar(trecho(indexOriginal, '<footer class="rodape">', "</footer>"))
+  .replace(/<span data-ano>\d{4}<\/span>/, "<span data-ano>" + new Date().getFullYear() + "</span>");
 const WHATS = trecho(indexOriginal, '<a class="whats-flutuante"', "</a>");
 
 function cardPost(p) {

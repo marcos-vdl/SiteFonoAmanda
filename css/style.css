@@ -218,7 +218,15 @@ p { margin: 0 0 1em; }
 .sobre-texto p { max-width: 58ch; }
 .sobre h3 { margin-top: 28px; font-size: 1.15rem; }
 .certificados { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.certificados li { border: 1.5px solid var(--rosa); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .92rem; }
+.certificados li {
+  border: 1.5px solid var(--rosa); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .92rem;
+  cursor: default; transition: background .25s, color .25s, border-color .25s, box-shadow .25s, transform .25s;
+}
+.certificados li:hover {
+  background: var(--framboesa); color: var(--branco); border-color: var(--framboesa);
+  box-shadow: 0 0 0 4px var(--rosa-claro), 0 8px 22px rgba(154, 58, 92, .35);
+  transform: translateY(-2px);
+}
 
 /* Passos */
 .passos { list-style: none; counter-reset: p; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
@@ -301,7 +309,8 @@ p { margin: 0 0 1em; }
 .rodape img { width: 140px; margin-bottom: 14px; }
 .rodape .rodape-logo { display: block; }
 .rodape p { margin: 0 auto 4px; font-size: .95rem; }
-.creditos { margin-top: 18px !important; color: var(--ameixa-suave); }
+.copyright { margin-top: 18px !important; }
+.creditos { margin-top: 4px !important; color: var(--ameixa-suave); }
 
 /* WhatsApp flutuante */
 .whats-flutuante {
@@ -354,23 +363,38 @@ p { margin: 0 0 1em; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Rotas (Google, Apple, Waze) */
-.rotas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+/* Botão "Traçar rota" com menu de opções */
+.rota-menu { position: relative; display: inline-block; margin-top: 14px; }
 .rota {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: var(--branco); color: var(--ameixa); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  background: var(--branco); color: var(--ameixa);
   border: 1.5px solid var(--rosa); border-radius: 999px;
-  padding: 9px 15px; font-weight: 600; font-size: .92rem;
+  padding: 10px 16px; font: 600 .95rem/1 "Figtree", sans-serif;
   transition: background .2s, border-color .2s;
 }
 .rota::before {
-  content: ""; width: 14px; height: 14px; flex: none;
-  background: var(--framboesa);
+  content: ""; width: 14px; height: 14px; flex: none; background: var(--framboesa);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 3 21l9-4 9 4z'/%3E%3C/svg%3E") center/contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 3 21l9-4 9 4z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.rota:hover { background: var(--rosa-claro); border-color: var(--framboesa); }
-.dados .rotas { margin-top: 12px; }
+.rota::after {
+  content: ""; width: 7px; height: 7px; margin: -3px 0 0 2px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s;
+}
+.rota:hover, .rota[aria-expanded="true"] { background: var(--rosa-claro); border-color: var(--framboesa); }
+.rota[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 3px; }
+.rota-opcoes {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 15; min-width: 200px;
+  list-style: none; margin: 0; padding: 6px;
+  background: var(--branco); border-radius: 16px; box-shadow: 0 14px 36px rgba(62, 31, 46, .18);
+  animation: entra .18s ease;
+}
+.rota-opcoes a {
+  display: block; padding: 11px 14px; border-radius: 10px;
+  color: var(--ameixa); text-decoration: none; font-weight: 600;
+}
+.rota-opcoes a:hover, .rota-opcoes a:focus-visible { background: var(--rosa-claro); color: var(--framboesa); }
+.ver-todos { display: inline-block; margin-top: 24px; }
 .ver-todos { display: inline-block; margin-top: 24px; }
 
 /* Blog */
@@ -393,9 +417,6 @@ p { margin: 0 0 1em; }
 .artigo-cta h2 { font-size: 1.6rem; }
 @media (max-width: 960px) { .lista-blog { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {
-  .rota-pre { display: none; }
-  .rota { padding: 8px 12px; font-size: .88rem; }
-  .rotas::before { content: "Traçar rota:"; width: 100%; font-size: .9rem; font-weight: 600; color: var(--ameixa-suave); }
   .dados { grid-template-columns: 1fr; gap: 4px; }
   .dados dd { margin-bottom: 14px; }
 }

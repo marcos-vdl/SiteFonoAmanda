@@ -195,3 +195,48 @@
     });
   }
 })();
+
+/* ---------- Menu "Traçar rota" (um aberto por vez) ---------- */
+(function () {
+  "use strict";
+  var menus = Array.prototype.slice.call(document.querySelectorAll("[data-rota]"));
+  function fechar(menu, focar) {
+    var b = menu.querySelector(".rota");
+    b.setAttribute("aria-expanded", "false");
+    menu.querySelector(".rota-opcoes").hidden = true;
+    if (focar) b.focus();
+  }
+  menus.forEach(function (menu) {
+    var botao = menu.querySelector(".rota");
+    var lista = menu.querySelector(".rota-opcoes");
+    botao.addEventListener("click", function () {
+      var abrir = botao.getAttribute("aria-expanded") !== "true";
+      menus.forEach(function (m) { fechar(m); });
+      if (abrir) {
+        botao.setAttribute("aria-expanded", "true");
+        lista.hidden = false;
+      }
+    });
+    menu.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !lista.hidden) { e.preventDefault(); fechar(menu, true); }
+    });
+    lista.addEventListener("click", function (e) { if (e.target.closest("a")) fechar(menu); });
+  });
+  document.addEventListener("click", function (e) {
+    menus.forEach(function (m) { if (!m.contains(e.target)) fechar(m); });
+  });
+})();
+
+/* ---------- Dúvidas: abrir uma fecha as outras ---------- */
+(function () {
+  "use strict";
+  var itens = Array.prototype.slice.call(document.querySelectorAll(".faq details"));
+  itens.forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open) itens.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+})();
+
+/* ---------- Ano do copyright ---------- */
+document.querySelectorAll("[data-ano]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
