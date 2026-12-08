@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do blog | Amanda Gomes</title>
+<link rel="icon" type="image/png" href="/imagens/favicon.png">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/admin/painel.css">
+</head>
+<body class="painel">
+
+<!-- Entrar -->
+<section id="tela-entrar" class="entrar" hidden>
+  <form id="form-entrar" class="entrar-caixa" novalidate>
+    <img src="/imagens/logo.png" alt="Amanda Gomes Fonoaudióloga" width="846" height="295">
+    <h1>Painel do blog</h1>
+    <div class="campo">
+      <label for="e-usuario">Usuário</label>
+      <input id="e-usuario" autocomplete="username" autocapitalize="none" required>
+    </div>
+    <div class="campo">
+      <label for="e-senha">Senha</label>
+      <input id="e-senha" type="password" autocomplete="current-password" required>
+    </div>
+    <p class="aviso-erro" id="entrar-erro" role="alert"></p>
+    <button class="botao" type="submit">Entrar</button>
+    <a class="voltar" href="/">Voltar para o site</a>
+  </form>
+</section>
+
+<!-- Painel -->
+<div id="tela-painel" hidden>
+  <header class="painel-topo">
+    <img src="/imagens/logo.png" alt="Amanda Gomes Fonoaudióloga" width="846" height="295">
+    <div class="abas-painel" role="tablist" aria-label="Painel">
+      <button role="tab" id="aba-textos" aria-controls="sec-textos" aria-selected="true">Textos</button>
+      <button role="tab" id="aba-editor" aria-controls="sec-editor" aria-selected="false" tabindex="-1">Escrever</button>
+    </div>
+    <a class="painel-link" href="/" target="_blank" rel="noopener">Ver o site</a>
+    <button class="painel-sair" id="sair" type="button">Sair</button>
+  </header>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <section id="sec-textos" role="tabpanel" aria-labelledby="aba-textos" class="painel-corpo">
+    <div class="textos-cabeca">
+      <h1>Textos do blog</h1>
+      <button class="botao" id="novo" type="button">Novo texto</button>
+    </div>
+    <p class="carregando" id="textos-carregando">Carregando…</p>
+    <ul class="textos" id="lista-textos"></ul>
+  </section>
+
+  <section id="sec-editor" role="tabpanel" aria-labelledby="aba-editor" class="painel-corpo" hidden>
+    <form id="form-texto" novalidate>
+      <h1 id="editor-titulo">Novo texto</h1>
+
+      <div class="campo">
+        <label for="t-titulo">Título</label>
+        <input id="t-titulo" maxlength="150" required>
+      </div>
+      <div class="campo-duplo">
+        <div class="campo">
+          <label for="t-data">Data</label>
+          <input id="t-data" type="date" required>
+        </div>
+        <div class="campo campo-check">
+          <label><input id="t-publicado" type="checkbox" checked> Publicado no site</label>
+          <span class="dica">Desmarque para guardar como rascunho.</span>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="t-resumo">Resumo <span>(aparece no card e no Google, 1 ou 2 frases)</span></label>
+        <textarea id="t-resumo" rows="2" maxlength="300"></textarea>
+      </div>
+
+      <div class="campo">
+        <span class="rotulo">Imagem de capa <span>(opcional)</span></span>
+        <div class="capa">
+          <img id="capa-previa" alt="" hidden>
+          <p class="dica capa-aguarde" id="capa-aguarde" hidden>Imagem enviada. Ela aparece aqui depois que o site atualizar (1 ou 2 minutos).</p>
+          <div class="capa-acoes">
+            <label class="botao-sec" for="t-capa-arquivo">Escolher imagem</label>
+            <input id="t-capa-arquivo" type="file" accept="image/jpeg,image/png,image/webp" class="vis-oculto">
+            <button class="botao-sec" id="capa-remover" type="button" hidden>Tirar capa</button>
+          </div>
+        </div>
+        <label for="t-capa-desc" class="rotulo-menor">Descrição da imagem</label>
+        <input id="t-capa-desc" maxlength="200" placeholder="Ex.: Criança brincando com blocos de letras">
+      </div>
+
+      <div class="campo">
+        <div class="corpo-cabeca">
+          <span class="rotulo" id="rotulo-corpo">Texto</span>
+          <div class="sub-abas" role="tablist" aria-label="Modo do texto">
+            <button type="button" role="tab" id="modo-escrever" aria-selected="true" aria-controls="t-corpo">Escrever</button>
+            <button type="button" role="tab" id="modo-ver" aria-selected="false" aria-controls="previa" tabindex="-1">Ver como fica</button>
+          </div>
+        </div>
+        <div class="ferramentas" id="ferramentas" role="toolbar" aria-label="Formatação">
+          <button type="button" data-f="titulo" title="Subtítulo">Subtítulo</button>
+          <button type="button" data-f="negrito" title="Negrito"><b>N</b></button>
+          <button type="button" data-f="italico" title="Itálico"><i>I</i></button>
+          <button type="button" data-f="lista" title="Lista">• Lista</button>
+          <button type="button" data-f="numerada" title="Lista numerada">1. Lista</button>
+          <button type="button" data-f="link" title="Link">Link</button>
+          <label class="ferramenta-img" for="t-img-arquivo">Imagem</label>
+          <input id="t-img-arquivo" type="file" accept="image/jpeg,image/png,image/webp" class="vis-oculto">
+        </div>
+        <textarea id="t-corpo" aria-labelledby="rotulo-corpo" rows="16" required></textarea>
+        <div id="previa" class="previa artigo-corpo" hidden></div>
+      </div>
+
+      <p class="aviso-erro" id="texto-erro" role="alert"></p>
+      <div class="acoes">
+        <button class="botao" type="submit" id="salvar">Salvar</button>
+        <button class="botao-sec" type="button" id="cancelar">Voltar para a lista</button>
+        <button class="botao-perigo" type="button" id="excluir" hidden>Excluir texto</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="/admin/marked.umd.js"></script>
+<script src="/admin/painel.js"></script>
+</body>
+</html>

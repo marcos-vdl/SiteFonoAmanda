@@ -1,0 +1,15 @@
+{
+  "name": "site-fono-amanda",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site da fonoaudióloga Amanda Gomes (estático, blog gerado a partir de Markdown)",
+  "scripts": {
+    "build": "node scripts/gerar.js",
+    "dev": "node scripts/gerar.js && npx --yes serve publico -l 8080",
+    "senha": "node scripts/gerar-senha.js"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12"
+  }
+}

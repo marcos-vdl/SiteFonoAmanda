@@ -1,0 +1,52 @@
+[build]
+  command = "npm run build"
+  publish = "publico"
+
+[functions]
+  directory = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Endereços antigos do site passam para os novos (o Google entende o 301)
+[[redirects]]
+  from = "/artigo-apraxia.html"
+  to = "/blog/apraxia-da-fala-na-infancia/"
+  status = 301
+[[redirects]]
+  from = "/gagueira.html"
+  to = "/blog/gagueira/"
+  status = 301
+[[redirects]]
+  from = "/blog.html"
+  to = "/blog/"
+  status = 301
+[[redirects]]
+  from = "/agendamento.html"
+  to = "/#contato"
+  status = 301
+[[redirects]]
+  from = "/artigo-linguagem.html"
+  to = "/blog/"
+  status = 301
+[[redirects]]
+  from = "/Materias.html"
+  to = "/#atendo"
+  status = 301
+[[redirects]]
+  from = "/meu%20trabalho.html"
+  to = "/#sobre"
+  status = 301
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"
+    Cache-Control = "no-store"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+[[headers]]
+  for = "/fontes/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
